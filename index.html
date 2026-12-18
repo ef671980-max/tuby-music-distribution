@@ -1,1 +1,609 @@
 
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080B12">
+
+<title>TUBY MUSIC | Global Music Distribution</title>
+<meta name="description" content="TUBY MUSIC. Plataforma de distribuição musical internacional para artistas independentes.">
+
+<style>
+:root{
+  --bg:#080B12;
+  --surface:#101827;
+  --surface2:#151E30;
+  --blue:#258BFF;
+  --blue2:#0866D8;
+  --white:#FFFFFF;
+  --muted:#91A0B8;
+  --border:rgba(255,255,255,.09);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.6;
+}
+
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+
+.container{
+  width:90%;
+  max-width:1150px;
+  margin:auto;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(8,11,18,.94);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
+}
+
+.navbar{
+  height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:-1px;
+}
+
+.logo span{color:var(--blue);}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:30px;
+}
+
+.nav-links a{
+  color:var(--muted);
+  font-size:14px;
+  transition:.3s;
+}
+
+.nav-links a:hover{color:var(--blue);}
+
+.nav-actions{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 21px;
+  border-radius:7px;
+  font-size:14px;
+  font-weight:bold;
+  border:1px solid transparent;
+  transition:.3s;
+}
+
+.btn-primary{
+  background:var(--blue);
+  color:white;
+}
+
+.btn-primary:hover{
+  background:var(--blue2);
+  transform:translateY(-2px);
+}
+
+.btn-outline{
+  border-color:var(--border);
+  color:white;
+}
+
+.btn-outline:hover{
+  border-color:var(--blue);
+  color:var(--blue);
+}
+
+.menu-btn{
+  display:none;
+  background:none;
+  border:none;
+  color:white;
+  font-size:26px;
+}
+
+.hero{
+  padding:105px 0 95px;
+  background:
+  radial-gradient(ellipse at 75% 35%,rgba(37,139,255,.16),transparent 50%),
+  linear-gradient(135deg,#080B12,#0B1424);
+}
+
+.hero-content{max-width:760px;}
+
+.tag{
+  display:inline-block;
+  padding:7px 13px;
+  border:1px solid rgba(37,139,255,.35);
+  border-radius:30px;
+  color:#67ADFF;
+  background:rgba(37,139,255,.08);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+  margin-bottom:25px;
+}
+
+.hero h1{
+  font-size:clamp(42px,7vw,76px);
+  line-height:1.08;
+  letter-spacing:-3px;
+  margin-bottom:25px;
+}
+
+.hero h1 span{color:var(--blue);}
+
+.hero p{
+  max-width:590px;
+  color:var(--muted);
+  font-size:17px;
+  margin-bottom:32px;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+.hero-note{
+  color:#64748B;
+  font-size:12px;
+  margin-top:22px;
+}
+
+section{padding:85px 0;}
+
+.section-heading{
+  text-align:center;
+  max-width:650px;
+  margin:0 auto 48px;
+}
+
+.section-heading span{
+  color:var(--blue);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+.section-heading h2{
+  font-size:clamp(28px,4vw,40px);
+  margin:10px 0;
+}
+
+.section-heading p{
+  color:var(--muted);
+  font-size:15px;
+}
+
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.service-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:30px 25px;
+  transition:.3s;
+}
+
+.service-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(37,139,255,.5);
+}
+
+.service-icon{
+  width:48px;
+  height:48px;
+  background:rgba(37,139,255,.12);
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  font-size:23px;
+  margin-bottom:20px;
+}
+
+.service-card h3{
+  font-size:19px;
+  margin-bottom:10px;
+}
+
+.service-card p{
+  color:var(--muted);
+  font-size:14px;
+}
+
+.distribution{background:#0B111D;}
+
+.platforms{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+.platform{
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:25px 12px;
+  border-radius:10px;
+  text-align:center;
+}
+
+.platform .symbol{
+  font-size:28px;
+  color:var(--blue);
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.platform h3{font-size:15px;}
+
+.platform p{
+  font-size:11px;
+  color:var(--muted);
+}
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+
+.step{
+  text-align:center;
+  padding:25px 15px;
+}
+
+.step-number{
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  margin:0 auto 20px;
+  background:rgba(37,139,255,.13);
+  color:var(--blue);
+  font-size:22px;
+  font-weight:bold;
+  border:1px solid rgba(37,139,255,.3);
+}
+
+.step h3{margin-bottom:10px;}
+
+.step p{
+  color:var(--muted);
+  font-size:14px;
+}
+
+.cta{
+  padding:65px 25px;
+  background:linear-gradient(120deg,#0B1B35,#102C50);
+  border:1px solid rgba(37,139,255,.2);
+  border-radius:16px;
+  text-align:center;
+}
+
+.cta h2{
+  font-size:clamp(26px,4vw,38px);
+  margin-bottom:12px;
+}
+
+.cta p{
+  color:#B0C2DA;
+  margin-bottom:25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+
+    <a href="#" class="logo">
+      TUBY <span>MUSIC</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#distribuicao">Distribuição</a>
+      <a href="#como-funciona">Como funciona</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="#acesso" class="btn btn-outline">Entrar</a>
+      <a href="#acesso" class="btn btn-primary">Começar</a>
+      <button class="menu-btn" onclick="toggleMenu()" aria-label="Abrir menu">☰</button>
+    </div>
+
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div class="container">
+    <div class="hero-content">
+
+      <span class="tag">GLOBAL MUSIC DISTRIBUTION</span>
+
+      <h1>
+        A tua música.<br>
+        <span>O mundo inteiro.</span>
+      </h1>
+
+      <p>
+        Leva a tua música mais longe.
+        A TUBY MUSIC está a construir uma nova forma
+        de ajudar artistas independentes a gerir
+        e distribuir os seus lançamentos musicais.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#acesso" class="btn btn-primary">
+          Começar agora →
+        </a>
+
+        <a href="#como-funciona" class="btn btn-outline">
+          Descobrir mais
+        </a>
+      </div>
+
+      <div class="hero-note">
+        UMA NOVA VISÃO PARA A DISTRIBUIÇÃO MUSICAL.
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="container">
+
+    <div class="section-heading">
+      <span>O QUE OFERECEMOS</span>
+      <h2>O teu talento merece chegar mais longe.</h2>
+      <p>
+        Ferramentas para ajudar artistas a organizar,
+        gerir e acompanhar os seus lançamentos musicais.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">🎵</div>
+        <h3>Distribuição musical</h3>
+        <p>
+          Prepara os teus lançamentos para distribuição
+          através dos nossos futuros parceiros internacionais.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <h3>Gestão de lançamentos</h3>
+        <p>
+          Organiza singles, EPs, álbuns, capas e informações
+          dos teus projetos musicais.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h3>Estatísticas e receitas</h3>
+        <p>
+          Consulta relatórios de desempenho e acompanha
+          informações financeiras dos teus lançamentos.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="distribution" id="distribuicao">
+  <div class="container">
+
+    <div class="section-heading">
+      <span>ALCANCE GLOBAL</span>
+      <h2>A música não tem fronteiras.</h2>
+      <p>
+        A nossa visão é conectar artistas a serviços
+        musicais utilizados por ouvintes em todo o mundo.
+      </p>
+    </div>
+
+    <div class="platforms">
+
+      <div class="platform">
+        <div class="symbol">S</div>
+        <h3>Spotify</h3>
+        <p>Streaming musical</p>
+      </div>
+
+      <div class="platform">
+        <div class="symbol">A</div>
+        <h3>Apple Music</h3>
+        <p>Streaming musical</p>
+      </div>
+
+      <div class="platform">
+        <div class="symbol">▶</div>
+        <h3>YouTube Music</h3>
+        <p>Streaming musical</p>
+      </div>
+
+      <div class="platform">
+        <div class="symbol">♪</div>
+        <h3>Deezer</h3>
+        <p>Streaming musical</p>
+      </div>
+
+    </div>
+
+    <p style="text-align:center;color:#71839E;font-size:12px;margin-top:25px">
+      Plataformas apresentadas como destinos pretendidos.
+      A distribuição dependerá de acordos e integrações autorizadas.
+    </p>
+
+  </div>
+</section>
+
+<section id="como-funciona">
+  <div class="container">
+
+    <div class="section-heading">
+      <span>PROCESSO</span>
+      <h2>Como funcionará?</h2>
+      <p>
+        Um processo simples para organizar os teus
+        lançamentos musicais.
+      </p>
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-number">01</div>
+        <h3>Cria a tua conta</h3>
+        <p>
+          Regista-te na TUBY MUSIC e cria o teu perfil
+          de artista.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">02</div>
+        <h3>Envia a tua música</h3>
+        <p>
+          Adiciona o áudio, a capa e os dados
+          do teu lançamento.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">03</div>
+        <h3>Acompanha o lançamento</h3>
+        <p>
+          Consulta a análise, aprovação e estado
+          da distribuição.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="acesso">
+  <div class="container">
+
+    <div class="cta">
+      <h2>O próximo lançamento começa aqui.</h2>
+
+      <p>
+        Estamos a preparar uma nova plataforma
+        para artistas independentes.
+      </p>
+
+      <a href="mailto:contacto@tubymusic.com"
+         class="btn btn-primary">
+        Contactar a TUBY MUSIC
+      </a>
+
+      <p style="font-size:11px;margin-top:18px;margin-bottom:0">
+        Cadastro e painel de artistas estarão disponíveis
+        após a implementação.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+
+    <div class="footer-content">
+
+      <div>
+        <a href="#" class="logo">
+          TUBY <span>MUSIC</span>
+        </a>
+
+        <p class="footer-description">
+          Uma nova visão para a distribuição musical.
+          Conectando artistas a oportunidades globais.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#distribuicao">Distribuição</a>
+        <a href="#como-funciona">Sobre</a>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © <span id="year"></span> TUBY MUSIC.
+      Todos os direitos reservados.
+    </div>
+
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("navLinks")
+    .classList.toggle("active");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    document.getElementById("navLinks")
+      .classList.remove("active");
+  });
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
+
