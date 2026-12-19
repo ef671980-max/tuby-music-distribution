@@ -5,254 +5,262 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080B12">
-
 <title>Admin | TUBY MUSIC Distribution</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root {
-  --bg: #080B12;
-  --panel: #151E30;
-  --blue: #258BFF;
-  --text: #FFFFFF;
-  --muted: #9AA9BE;
-  --border: #26364F;
-  --red: #F04452;
-  --green: #20C982;
+  --bg:#080B12;
+  --panel:#151E30;
+  --blue:#258BFF;
+  --text:#FFFFFF;
+  --muted:#9AA9BE;
+  --border:#26364F;
+  --red:#F04452;
+  --green:#20C982;
 }
 
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
 }
 
-button, input {
-  font: inherit;
+button,input {
+  font:inherit;
 }
 
 button {
-  cursor: pointer;
+  cursor:pointer;
 }
 
 header {
-  background: #101827;
-  border-bottom: 1px solid var(--border);
-  padding: 18px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+  background:#101827;
+  border-bottom:1px solid var(--border);
+  padding:17px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
 }
 
 .logo {
-  font-size: 19px;
-  font-weight: bold;
-  color: var(--blue);
+  color:var(--blue);
+  font-size:19px;
+  font-weight:bold;
 }
 
 .logo span {
-  color: white;
+  color:white;
 }
 
 .container {
-  width: 100%;
-  max-width: 1100px;
-  margin: auto;
-  padding: 22px 15px;
+  width:100%;
+  max-width:1100px;
+  margin:auto;
+  padding:22px 15px;
 }
 
 .card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 18px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px;
+  margin-bottom:18px;
 }
 
 h1 {
-  font-size: 24px;
-  margin-bottom: 8px;
+  font-size:24px;
+  margin-bottom:8px;
 }
 
 h2 {
-  font-size: 19px;
-  margin-bottom: 15px;
+  font-size:19px;
+  margin-bottom:15px;
 }
 
 p {
-  color: var(--muted);
-  line-height: 1.5;
+  color:var(--muted);
+  line-height:1.5;
 }
 
 input {
-  width: 100%;
-  padding: 14px;
-  margin: 9px 0;
-  background: #080B12;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  color: white;
-  outline: none;
+  width:100%;
+  padding:14px;
+  margin:9px 0;
+  background:#080B12;
+  border:1px solid var(--border);
+  border-radius:8px;
+  color:white;
+  outline:none;
 }
 
 input:focus {
-  border-color: var(--blue);
+  border-color:var(--blue);
 }
 
 .btn {
-  border: none;
-  border-radius: 8px;
-  padding: 12px 17px;
-  font-weight: bold;
-  background: var(--blue);
-  color: white;
-}
-
-.btn:disabled {
-  opacity: .5;
-  cursor: not-allowed;
+  border:none;
+  border-radius:8px;
+  padding:12px 16px;
+  font-weight:bold;
+  background:var(--blue);
+  color:white;
 }
 
 .btn-red {
-  background: var(--red);
+  background:var(--red);
 }
 
 .btn-green {
-  background: var(--green);
-  color: #06140D;
+  background:var(--green);
+  color:#06140D;
 }
 
 .btn-dark {
-  background: #26364F;
-  color: white;
+  background:#26364F;
+  color:white;
 }
 
 #loginScreen {
-  max-width: 430px;
-  margin: 65px auto;
+  max-width:430px;
+  margin:65px auto;
 }
 
 #dashboard {
-  display: none;
+  display:none;
 }
 
 #message {
-  margin-top: 12px;
-  font-size: 14px;
-  color: var(--muted);
+  margin-top:12px;
+  font-size:14px;
+  color:var(--muted);
 }
 
 nav {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
 }
 
 nav button {
-  background: var(--panel);
-  color: white;
-  border: 1px solid var(--border);
-  padding: 11px 14px;
-  border-radius: 8px;
+  background:var(--panel);
+  color:white;
+  border:1px solid var(--border);
+  padding:11px 14px;
+  border-radius:8px;
 }
 
 nav button.active {
-  background: var(--blue);
-  border-color: var(--blue);
+  background:var(--blue);
+  border-color:var(--blue);
 }
 
 .stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 12px;
-  margin: 18px 0;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:12px;
+  margin:18px 0;
 }
 
 .stat {
-  background: var(--panel);
-  padding: 18px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  background:var(--panel);
+  padding:18px;
+  border:1px solid var(--border);
+  border-radius:10px;
 }
 
 .stat strong {
-  display: block;
-  font-size: 27px;
-  color: var(--blue);
-  margin-top: 8px;
+  display:block;
+  font-size:27px;
+  color:var(--blue);
+  margin-top:8px;
 }
 
 .section {
-  display: none;
+  display:none;
 }
 
 .section.active {
-  display: block;
+  display:block;
 }
 
 .item {
-  background: #0D1421;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 15px;
-  margin: 12px 0;
+  background:#0D1421;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:15px;
+  margin:12px 0;
+  overflow:hidden;
 }
 
 .item h3 {
-  margin-bottom: 8px;
-  font-size: 17px;
+  margin-bottom:8px;
+  font-size:17px;
 }
 
 .item p {
-  margin: 5px 0;
-  font-size: 14px;
+  margin:5px 0;
+  font-size:14px;
+  overflow-wrap:anywhere;
 }
 
 .actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 13px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:13px;
 }
 
 .status {
-  display: inline-block;
-  padding: 5px 9px;
-  border-radius: 20px;
-  background: #26364F;
-  font-size: 12px;
-  margin-top: 8px;
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  background:#26364F;
+  font-size:12px;
+  margin-top:8px;
 }
 
 .empty {
-  text-align: center;
-  padding: 25px 10px;
-  color: var(--muted);
+  text-align:center;
+  padding:25px 10px;
+  color:var(--muted);
 }
 
-@media (max-width: 480px) {
-  h1 {
-    font-size: 21px;
-  }
+.release-cover {
+  width:150px;
+  height:150px;
+  object-fit:cover;
+  border-radius:10px;
+  margin-bottom:12px;
+  background:#080B12;
+}
 
-  .container {
-    padding: 15px 11px;
-  }
+.track {
+  background:#151E30;
+  padding:12px;
+  border-radius:9px;
+  margin-top:10px;
+}
 
-  header {
-    padding: 14px;
-  }
+audio {
+  width:100%;
+  margin-top:10px;
+}
+
+@media(max-width:480px) {
+  h1 {font-size:21px;}
+  .container {padding:15px 11px;}
+  header {padding:14px;}
 }
 </style>
 </head>
@@ -273,19 +281,8 @@ nav button.active {
   <p>Entra com a tua conta autorizada.</p>
 
   <form id="loginForm">
-    <input
-      type="email"
-      id="email"
-      placeholder="Email"
-      required
-    >
-
-    <input
-      type="password"
-      id="password"
-      placeholder="Palavra-passe"
-      required
-    >
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Palavra-passe" required>
 
     <button class="btn" type="submit" style="width:100%">
       Entrar no painel
@@ -335,44 +332,33 @@ nav button.active {
 
     <div class="card">
       <h2>Últimos lançamentos</h2>
-      <div id="recentReleases" class="empty">
-        A carregar...
-      </div>
+      <div id="recentReleases" class="empty">A carregar...</div>
     </div>
   </section>
-
   <section id="releases" class="section">
     <div class="card">
       <h2>Gestão de lançamentos</h2>
-      <div id="releaseList" class="empty">
-        A carregar...
-      </div>
+      <div id="releaseList" class="empty">A carregar...</div>
     </div>
   </section>
 
   <section id="artists" class="section">
     <div class="card">
       <h2>Artistas registados</h2>
-      <div id="artistList" class="empty">
-        A carregar...
-      </div>
+      <div id="artistList" class="empty">A carregar...</div>
     </div>
   </section>
 
   <section id="deliveries" class="section">
     <div class="card">
       <h2>Estado das entregas</h2>
-      <div id="deliveryList" class="empty">
-        A carregar...
-      </div>
+      <div id="deliveryList" class="empty">A carregar...</div>
     </div>
   </section>
 
 </section>
-
 </main>
-</body>
-</html>
+
 <script>
 const SUPABASE_URL = "https://lxixbnpwyvmqzkdbnskk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_VhReQayuYsU9Woz5kYrOaA_7PoJsBZu";
@@ -496,8 +482,11 @@ async function loadAll() {
 
 async function loadStats() {
   const [artists, releases] = await Promise.all([
-    db.from("dist_artistas").select("id", { count: "exact", head: true }),
-    db.from("dist_lancamentos").select("id,status")
+    db.from("dist_artistas")
+      .select("id", { count: "exact", head: true }),
+
+    db.from("dist_lancamentos")
+      .select("id,status")
   ]);
 
   if (artists.error || releases.error) {
@@ -520,6 +509,22 @@ async function loadStats() {
     rows.filter(r => r.status === "aprovado").length;
 }
 
+async function createTemporaryUrl(path) {
+  if (!path) return null;
+
+  const { data, error } = await db.storage
+    .from("dist-lancamentos")
+    .createSignedUrl(path, 3600);
+
+  if (error) {
+    console.error("Erro ao gerar link temporário:", error);
+    return null;
+  }
+
+  return data.signedUrl;
+}
+</script>
+<script>
 async function loadReleases() {
   const box = document.getElementById("releaseList");
   const recent = document.getElementById("recentReleases");
@@ -529,18 +534,7 @@ async function loadReleases() {
 
   const { data, error } = await db
     .from("dist_lancamentos")
-    .select(`
-      id,
-      artista_id,
-      titulo,
-      tipo,
-      genero,
-      idioma,
-      data_lancamento,
-      capa_url,
-      status,
-      created_at
-    `)
+    .select("*")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -556,38 +550,96 @@ async function loadReleases() {
     return;
   }
 
-  const html = data.map(release => `
-    <article class="item">
-      <h3>${escapeHTML(release.titulo)}</h3>
-      <p>Artista: ${escapeHTML(release.artista_id)}</p>
-      <p>Tipo: ${escapeHTML(release.tipo)}</p>
-      <p>Género: ${escapeHTML(release.genero)}</p>
-      <p>Idioma: ${escapeHTML(release.idioma)}</p>
-      <p>Data de lançamento: ${escapeHTML(release.data_lancamento || "Não definida")}</p>
-      <span class="status">${escapeHTML(release.status)}</span>
+  const ids = data.map(r => r.id);
 
-      <div class="actions">
-        <button class="btn btn-green"
-          onclick="changeStatus('${release.id}','aprovado')">
-          Aprovar
-        </button>
+  const { data: tracks, error: trackError } = await db
+    .from("dist_faixas")
+    .select("*")
+    .in("lancamento_id", ids)
+    .order("numero_faixa", { ascending: true });
 
-        <button class="btn btn-red"
-          onclick="changeStatus('${release.id}','rejeitado')">
-          Rejeitar
-        </button>
+  if (trackError) console.error(trackError);
 
-        <button class="btn btn-dark"
-          onclick="changeStatus('${release.id}','em_revisao')">
-          Em revisão
-        </button>
-      </div>
-    </article>
-  `).join("");
+  const trackList = tracks || [];
 
-  box.innerHTML = html;
-  recent.innerHTML = html.split("</article>").slice(0, 3)
-    .filter(Boolean).map(item => item + "</article>").join("");
+  const htmlItems = await Promise.all(data.map(async release => {
+    const cover = await createTemporaryUrl(release.capa_url);
+
+    const releaseTracks = trackList.filter(
+      track => track.lancamento_id === release.id
+    );
+
+    const tracksHTML = await Promise.all(
+      releaseTracks.map(async track => {
+        const audio = await createTemporaryUrl(track.ficheiro_url);
+
+        return `
+          <div class="track">
+            <p><strong>Faixa ${escapeHTML(track.numero_faixa)}</strong></p>
+            <p>${escapeHTML(track.titulo)}</p>
+            <p>Convidado: ${escapeHTML(track.artista_convidado || "Nenhum")}</p>
+
+            ${
+              audio
+              ? `<audio controls preload="none">
+                   <source src="${escapeHTML(audio)}">
+                   O navegador não suporta áudio.
+                 </audio>`
+              : '<p>Áudio indisponível.</p>'
+            }
+          </div>
+        `;
+      })
+    );
+
+    return `
+      <article class="item">
+        ${
+          cover
+          ? `<img class="release-cover"
+                 src="${escapeHTML(cover)}"
+                 alt="Capa do lançamento">`
+          : '<p>Sem capa disponível.</p>'
+        }
+
+        <h3>${escapeHTML(release.titulo)}</h3>
+        <p>Artista ID: ${escapeHTML(release.artista_id)}</p>
+        <p>Tipo: ${escapeHTML(release.tipo)}</p>
+        <p>Género: ${escapeHTML(release.genero)}</p>
+        <p>Idioma: ${escapeHTML(release.idioma)}</p>
+        <p>Data: ${escapeHTML(release.data_lancamento || "Não definida")}</p>
+
+        <span class="status">${escapeHTML(release.status)}</span>
+
+        <h3 style="margin-top:18px">Faixas e pré-escuta</h3>
+        ${
+          tracksHTML.length
+          ? tracksHTML.join("")
+          : '<p>Nenhuma faixa encontrada.</p>'
+        }
+
+        <div class="actions">
+          <button class="btn btn-green"
+            onclick="changeStatus('${release.id}','aprovado')">
+            Aprovar
+          </button>
+
+          <button class="btn btn-red"
+            onclick="changeStatus('${release.id}','rejeitado')">
+            Rejeitar
+          </button>
+
+          <button class="btn btn-dark"
+            onclick="changeStatus('${release.id}','em_revisao')">
+            Em revisão
+          </button>
+        </div>
+      </article>
+    `;
+  }));
+
+  box.innerHTML = htmlItems.join("");
+  recent.innerHTML = htmlItems.slice(0, 3).join("");
 }
 
 async function loadArtists() {
@@ -647,8 +699,7 @@ async function loadDeliveries() {
     </article>
   `).join("");
 }
-</script>
-<script>
+
 async function changeStatus(id, status) {
   const nomes = {
     aprovado: "aprovar",
@@ -656,11 +707,9 @@ async function changeStatus(id, status) {
     em_revisao: "colocar novamente em revisão"
   };
 
-  const confirmar = confirm(
-    "Tens a certeza de que desejas " + nomes[status] + " este lançamento?"
-  );
-
-  if (!confirmar) return;
+  if (!confirm("Tens a certeza de que desejas " + nomes[status] + " este lançamento?")) {
+    return;
+  }
 
   const { error } = await db
     .from("dist_lancamentos")
@@ -668,12 +717,11 @@ async function changeStatus(id, status) {
     .eq("id", id);
 
   if (error) {
-    alert("Não foi possível atualizar o lançamento: " + error.message);
+    alert("Erro ao atualizar: " + error.message);
     return;
   }
 
-  alert("Estado do lançamento atualizado com sucesso!");
-
+  alert("Estado atualizado com sucesso!");
   await loadAll();
 }
 
@@ -694,7 +742,7 @@ async function checkSession() {
   }
 }
 
-db.auth.onAuthStateChange((event, session) => {
+db.auth.onAuthStateChange((event) => {
   if (event === "SIGNED_OUT") {
     currentUser = null;
     showLogin();
@@ -703,4 +751,6 @@ db.auth.onAuthStateChange((event, session) => {
 
 checkSession();
 </script>
+
+</body>
 </html>
