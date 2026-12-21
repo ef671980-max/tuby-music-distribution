@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -7,46 +6,26 @@
 <meta name="theme-color" content="#080B12">
 <title>TUBY MUSIC | Artist Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial,sans-serif;background:#080B12;color:#fff;min-height:100vh}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-header{
-  height:70px;padding:0 5%;display:flex;
-  align-items:center;justify-content:space-between;
-  background:#0c1421;border-bottom:1px solid #24344b;
-  position:sticky;top:0;z-index:10
-}
+header{height:70px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#0c1421;border-bottom:1px solid #24344b;position:sticky;top:0;z-index:10}
 .logo{font-size:22px;font-weight:bold;color:#258BFF}
 .logo span{color:white}
 .tag{font-size:11px;color:#8294ad}
 main{max-width:1100px;margin:35px auto;padding:0 18px}
-.card{
-  background:#111a29;border:1px solid #26364e;
-  border-radius:13px;padding:22px;margin-bottom:20px
-}
+.card{background:#111a29;border:1px solid #26364e;border-radius:13px;padding:22px;margin-bottom:20px}
 h1{font-size:27px;margin-bottom:9px}
 h2{font-size:19px;margin-bottom:17px}
 h3{font-size:16px;margin-bottom:10px}
 .muted{color:#91a1b7;font-size:13px;line-height:1.6}
-.primary{
-  background:#258BFF;color:white;border:0;
-  border-radius:8px;padding:13px 18px;font-weight:bold
-}
-.secondary{
-  background:#1a2940;color:#d5e3f5;
-  border:1px solid #344967;border-radius:8px;
-  padding:12px 16px
-}
+.primary{background:#258BFF;color:white;border:0;border-radius:8px;padding:13px 18px;font-weight:bold}
+.secondary{background:#1a2940;color:#d5e3f5;border:1px solid #344967;border-radius:8px;padding:12px 16px}
 .danger{background:#401e2a;color:#ffbdc7;border:1px solid #633040}
-input,textarea,select{
-  width:100%;background:#080B12;color:white;
-  border:1px solid #30425b;border-radius:8px;
-  padding:13px;outline:none
-}
+input,textarea,select{width:100%;background:#080B12;color:white;border:1px solid #30425b;border-radius:8px;padding:13px;outline:none}
 input:focus,textarea:focus,select:focus{border-color:#258BFF}
 textarea{min-height:95px;resize:vertical}
 label{display:block;margin:15px 0 7px;font-size:13px;color:#c9d6e8}
@@ -75,72 +54,57 @@ nav button.active{background:#258BFF;color:white;border-color:#258BFF}
 .auth .primary{width:100%;margin-top:20px}
 .topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .preview{max-width:130px;max-height:130px;object-fit:cover;border-radius:9px;margin-top:10px}
+.terms{background:#0b1422;border:1px solid #293b54;border-radius:10px;padding:18px;margin:18px 0;line-height:1.7}
+.terms h3{color:#8fc5ff;margin:18px 0 7px}
+.terms p,.terms li{font-size:13px;color:#c4d1e2;margin-bottom:9px}
+.terms ul{padding-left:20px}
+.accept-box{display:flex;align-items:flex-start;gap:11px;background:#0b1422;border:1px solid #293b54;border-radius:9px;padding:15px;margin:16px 0}
+.accept-box input{width:19px;height:19px;margin-top:2px;flex-shrink:0}
+.accept-box label{margin:0;line-height:1.5}
 footer{text-align:center;padding:25px;color:#66768c;font-size:12px}
-@media(max-width:650px){
-  .grid{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr}
-  main{margin:20px auto}
-  header{padding:0 16px}
-}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}main{margin:20px auto}header{padding:0 16px}}
 </style>
 </head>
-
 <body>
-
 <header>
   <div class="logo">TUBY <span>MUSIC</span></div>
   <div class="tag">INTERNATIONAL DISTRIBUTION</div>
 </header>
-
 <main>
-
 <section class="card auth" id="authCard">
   <h1 id="authHeading">Bem-vindo artista!</h1>
   <p class="muted">Entra na tua conta ou cria o teu perfil artístico.</p>
-
   <div class="tabs">
     <button class="secondary active" id="loginTab" type="button">Entrar</button>
     <button class="secondary" id="registerTab" type="button">Criar conta</button>
   </div>
-
   <form id="authForm">
     <div id="artistField" class="hidden">
       <label>Nome artístico</label>
       <input id="artistName" placeholder="Ex.: Nome do artista">
     </div>
-
     <label>Email</label>
     <input id="email" type="email" placeholder="teuemail@email.com" required>
-
     <label>Palavra-passe</label>
     <input id="password" type="password" minlength="6" required placeholder="Mínimo de 6 caracteres">
-
     <button class="primary" id="authButton" type="submit">Entrar</button>
   </form>
-
-  <button id="forgotButton" class="secondary" style="width:100%;margin-top:12px">
-    Esqueci a palavra-passe
-  </button>
-
+  <button id="forgotButton" class="secondary" style="width:100%;margin-top:12px">Esqueci a palavra-passe</button>
   <div id="authMessage"></div>
 </section>
 
 <section id="app" class="hidden">
-
   <div class="topline">
-    <div>
-      <h1 id="greeting">Painel do artista</h1>
-      <p class="muted" id="userEmail"></p>
-    </div>
+    <div><h1 id="greeting">Painel do artista</h1><p class="muted" id="userEmail"></p></div>
     <button class="secondary danger" id="logoutButton">Terminar sessão</button>
   </div>
-
   <div style="margin:22px 0">
     <nav>
       <button class="secondary active" data-page="home">Visão geral</button>
       <button class="secondary" data-page="profile">Meu perfil</button>
       <button class="secondary" data-page="new">Novo lançamento</button>
       <button class="secondary" data-page="releases">Meus lançamentos</button>
+      <button class="secondary" data-page="authorization">Autorização e direitos</button>
     </nav>
   </div>
 
@@ -148,49 +112,25 @@ footer{text-align:center;padding:25px;color:#66768c;font-size:12px}
     <div class="card">
       <h2>Bem-vindo à tua carreira musical.</h2>
       <p class="muted">Gere o teu perfil e prepara os teus lançamentos para distribuição internacional.</p>
-
       <div class="stats">
-        <div class="stat">
-          <span class="muted">Lançamentos</span>
-          <strong id="totalReleases">0</strong>
-        </div>
-        <div class="stat">
-          <span class="muted">Em revisão</span>
-          <strong id="reviewReleases">0</strong>
-        </div>
-        <div class="stat">
-          <span class="muted">Aprovados</span>
-          <strong id="approvedReleases">0</strong>
-        </div>
+        <div class="stat"><span class="muted">Lançamentos</span><strong id="totalReleases">0</strong></div>
+        <div class="stat"><span class="muted">Em revisão</span><strong id="reviewReleases">0</strong></div>
+        <div class="stat"><span class="muted">Aprovados</span><strong id="approvedReleases">0</strong></div>
       </div>
-
       <button class="primary" onclick="openPage('new')">+ Criar lançamento</button>
     </div>
-
-    <div class="card">
-      <h2>Atividade recente</h2>
-      <div id="recentReleases" class="muted">A carregar...</div>
-    </div>
+    <div class="card"><h2>Atividade recente</h2><div id="recentReleases" class="muted">A carregar...</div></div>
   </section>
 
   <section id="page-profile" class="page hidden">
     <div class="card">
       <h2>Meu perfil artístico</h2>
       <p class="muted">Estas informações identificam o teu perfil na plataforma.</p>
-
       <form id="profileForm">
-        <label>Nome artístico</label>
-        <input id="profileName" required placeholder="Nome artístico">
-
-        <label>País</label>
-        <input id="profileCountry" value="Angola">
-
-        <label>Biografia</label>
-        <textarea id="profileBio" placeholder="Conta-nos um pouco sobre a tua música..."></textarea>
-
-        <label>Fotografia (URL opcional)</label>
-        <input id="profilePhoto" type="url" placeholder="https://...">
-
+        <label>Nome artístico</label><input id="profileName" required placeholder="Nome artístico">
+        <label>País</label><input id="profileCountry" value="Angola">
+        <label>Biografia</label><textarea id="profileBio" placeholder="Conta-nos um pouco sobre a tua música..."></textarea>
+        <label>Fotografia (URL opcional)</label><input id="profilePhoto" type="url" placeholder="https://...">
         <button class="primary" type="submit" id="profileButton">Guardar perfil</button>
       </form>
       <div id="profileMessage"></div>
@@ -200,38 +140,17 @@ footer{text-align:center;padding:25px;color:#66768c;font-size:12px}
   <section id="page-new" class="page hidden">
     <div class="card">
       <h2>Novo lançamento</h2>
-      <p class="muted">Preenche os dados da tua música.</p>
-
+      <p class="muted">Preenche os dados da tua música. O lançamento será guardado como rascunho.</p>
       <form id="releaseForm">
-        <label>Título do lançamento</label>
-        <input id="releaseTitle" required placeholder="Nome da música ou álbum">
-
+        <label>Título do lançamento</label><input id="releaseTitle" required placeholder="Nome da música ou álbum">
         <label>Tipo de lançamento</label>
-        <select id="releaseType">
-          <option value="single">Single</option>
-          <option value="ep">EP</option>
-          <option value="album">Álbum</option>
-        </select>
-
-        <label>Género musical</label>
-        <input id="releaseGenre" required placeholder="Ex.: R&B, Rap, Afrobeat">
-
-        <label>Idioma</label>
-        <input id="releaseLanguage" placeholder="Ex.: Português">
-
-        <label>Data de lançamento pretendida</label>
-        <input id="releaseDate" type="date">
-
-        <label>Capa do lançamento (opcional)</label>
-        <input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp">
-
-        <label>Ficheiro de áudio</label>
-        <input id="audioFile" type="file" accept="audio/*" required>
-
-        <p class="muted" style="margin-top:10px">
-          Os ficheiros serão guardados num armazenamento privado. Nesta primeira versão, cada lançamento recebe uma faixa.
-        </p>
-
+        <select id="releaseType"><option value="single">Single</option><option value="ep">EP</option><option value="album">Álbum</option></select>
+        <label>Género musical</label><input id="releaseGenre" required placeholder="Ex.: R&B, Rap, Afrobeat">
+        <label>Idioma</label><input id="releaseLanguage" placeholder="Ex.: Português">
+        <label>Data de lançamento pretendida</label><input id="releaseDate" type="date">
+        <label>Capa do lançamento (opcional)</label><input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp">
+        <label>Ficheiro de áudio</label><input id="audioFile" type="file" accept="audio/*" required>
+        <p class="muted" style="margin-top:10px">Os ficheiros serão guardados num armazenamento privado. Nesta primeira versão, cada lançamento recebe uma faixa.</p>
         <button class="primary" type="submit" id="releaseButton">Guardar lançamento</button>
       </form>
       <div id="releaseMessage"></div>
@@ -240,525 +159,636 @@ footer{text-align:center;padding:25px;color:#66768c;font-size:12px}
 
   <section id="page-releases" class="page hidden">
     <div class="card">
-      <div class="topline">
-        <h2>Meus lançamentos</h2>
-        <button class="secondary" onclick="loadReleases()">Atualizar</button>
-      </div>
+      <div class="topline"><h2>Meus lançamentos</h2><button class="secondary" onclick="loadReleases()">Atualizar</button></div>
       <div id="releaseList" class="muted">A carregar...</div>
     </div>
   </section>
 
+  <section id="page-authorization" class="page hidden">
+    <div class="card">
+      <h2>Autorização e direitos</h2>
+      <p class="muted">Lê os termos antes de autorizar o envio dos teus lançamentos para revisão.</p>
+      <div id="authorizationStatus" class="message">A verificar o estado da autorização...</div>
+      <div class="terms">
+        <h3>1. Identificação e responsabilidade</h3>
+        <p>Ao aceitar estes termos, o artista declara que é titular dos direitos necessários sobre as músicas, gravações, letras, interpretações e materiais enviados, ou que possui as autorizações necessárias dos respetivos titulares.</p>
+        <h3>2. Autorização à TUBY MUSIC</h3>
+        <p>O artista autoriza a TUBY MUSIC Distribution a receber e analisar os lançamentos, preparar os ficheiros e metadados, encaminhar o material a parceiros de distribuição autorizados, solicitar a publicação em plataformas digitais e acompanhar o estado dos lançamentos e os relatórios disponibilizados pelos parceiros.</p>
+        <h3>3. Propriedade intelectual</h3>
+        <p>Esta autorização não transfere para a TUBY MUSIC a propriedade das músicas, gravações, composições, nomes artísticos ou outros direitos do artista. O artista mantém os direitos que legalmente lhe pertencem.</p>
+        <h3>4. Amostras, instrumentais e participantes</h3>
+        <p>O artista é responsável por obter as permissões necessárias para samples, beats, instrumentais, participações, produtores, intérpretes, letras, imagens e capas. O material não deve violar direitos de terceiros.</p>
+        <h3>5. Revisão e publicação</h3>
+        <p>O envio para revisão não garante aprovação nem publicação. A disponibilização depende da análise da TUBY MUSIC, dos parceiros de distribuição e das regras das plataformas digitais.</p>
+        <h3>6. Comissões, receitas e pagamentos</h3>
+        <p>Estes termos não estabelecem uma percentagem fixa de comissão, taxa ou garantia de rendimento. Antes de qualquer distribuição comercial, as condições financeiras, comissões, pagamentos, limites e métodos de levantamento aplicáveis deverão ser comunicados ao artista e aceites separadamente.</p>
+        <h3>7. Remoção de lançamentos</h3>
+        <p>O artista pode solicitar a retirada de um lançamento. O processamento depende dos procedimentos e prazos dos parceiros e das plataformas, bem como de eventuais obrigações contratuais aplicáveis.</p>
+        <h3>8. Tratamento de dados</h3>
+        <p>Os dados e ficheiros enviados podem ser utilizados para gerir a conta, analisar lançamentos, contactar o artista, encaminhar pedidos de distribuição e manter registos operacionais e de autorização.</p>
+        <h3>9. Aceitação eletrónica</h3>
+        <p>Ao assinalar a caixa e confirmar a aceitação, o artista declara que leu e compreendeu estes termos. A plataforma regista a versão dos termos e a data/hora do aceite no sistema.</p>
+      </div>
+      <div id="acceptanceArea">
+        <div class="accept-box">
+          <input type="checkbox" id="acceptTerms">
+          <label for="acceptTerms">Li e aceito os termos de autorização e responsabilidade da TUBY MUSIC Distribution.</label>
+        </div>
+        <button class="primary" id="acceptButton" type="button">Aceitar termos e registar</button>
+      </div>
+      <p class="muted" style="margin-top:14px">A aceitação destes termos é necessária para enviar lançamentos à revisão. Não significa que um lançamento já tenha sido distribuído ou publicado nas plataformas.</p>
+      <div id="authorizationMessage"></div>
+    </div>
+  </section>
 </section>
 </main>
-
 <footer>© 2026 TUBY MUSIC Distribution. Todos os direitos reservados.</footer>
-
 <script>
 const SUPABASE_URL = "https://lxixbnpwyvmqzkdbnskk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_VhReQayuYsU9Woz5kYrOaA_7PoJsBZu";
-
 const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const BUCKET = "dist-lancamentos";
+const TERMS_VERSION = "2026-12-v1";
+
+const TERMS_TEXT = `TUBY MUSIC Distribution - Termos de Autorização e Direitos
+Versão: ${TERMS_VERSION}
+
+1. O artista declara que possui os direitos ou autorizações necessários sobre as músicas, gravações, letras, interpretações e materiais enviados.
+2. O artista autoriza a TUBY MUSIC Distribution a receber e analisar os lançamentos, preparar ficheiros e metadados, encaminhar o material a parceiros autorizados, solicitar publicação em plataformas digitais e acompanhar estados e relatórios.
+3. A autorização não transfere para a TUBY MUSIC a propriedade intelectual do artista.
+4. O artista é responsável pelas permissões de samples, beats, instrumentais, participações, produtores, letras, imagens e capas.
+5. O envio para revisão não garante aprovação nem publicação. A decisão depende também dos parceiros e das plataformas.
+6. Comissões, taxas, receitas, limites e métodos de pagamento serão comunicados e aceites separadamente antes de qualquer distribuição comercial.
+7. O artista pode solicitar a retirada de um lançamento, sujeita aos procedimentos dos parceiros, plataformas e obrigações aplicáveis.
+8. Os dados e ficheiros podem ser utilizados para gerir a conta, analisar lançamentos, contactar o artista, encaminhar pedidos e manter registos operacionais.
+9. Ao aceitar eletronicamente, o artista declara que leu e compreendeu estes termos. A versão e a data/hora do aceite ficam registadas no sistema.`;
 
 let currentUser = null;
 let artistProfile = null;
 let releasesCache = [];
+let currentAuthorization = null;
+let authMode = "login";
 
 const $ = id => document.getElementById(id);
 
-function showMessage(id, text, type) {
-  const el = $(id);
-  el.className = "message " + type;
-  el.textContent = text;
+function showMessage(id,text,type="success") {
+  $(id).innerHTML = `<div class="message ${type}">${escapeHtml(text)}</div>`;
 }
 
-function clearMessage(id) {
-  $(id).textContent = "";
-  $(id).className = "";
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[char]);
+}
+
+function formatDate(value) {
+  if (!value) return "Sem data definida";
+  return new Date(value+"T00:00:00").toLocaleDateString("pt-PT");
+}
+
+function statusLabel(status) {
+  const labels = {
+    rascunho:"Rascunho",
+    em_revisao:"Em revisão",
+    aprovado:"Aprovado",
+    rejeitado:"Rejeitado",
+    pendente:"Pendente",
+    enviado:"Enviado",
+    disponivel:"Disponível",
+    falhou:"Falhou"
+  };
+  return labels[status] || status || "Desconhecido";
+}
+
+function statusClass(status) {
+  if (status==="aprovado" || status==="disponivel") return "approved";
+  if (status==="rejeitado" || status==="falhou") return "rejected";
+  if (status==="em_revisao" || status==="pendente" || status==="enviado") return "review";
+  return "";
 }
 
 function openPage(page) {
-  document.querySelectorAll(".page").forEach(section => {
-    section.classList.add("hidden");
+  document.querySelectorAll(".page").forEach(section=>section.classList.add("hidden"));
+  const target=$("page-"+page);
+  if (target) target.classList.remove("hidden");
+
+  document.querySelectorAll("nav button").forEach(button=>{
+    button.classList.toggle("active",button.dataset.page===page);
   });
 
-  $("page-" + page).classList.remove("hidden");
-
-  document.querySelectorAll("nav button").forEach(button => {
-    button.classList.toggle("active", button.dataset.page === page);
-  });
-
-  if (page === "profile") loadProfile();
-  if (page === "releases") loadReleases();
-  if (page === "home") loadDashboard();
-}
-
-document.querySelectorAll("nav button").forEach(button => {
-  button.addEventListener("click", () => openPage(button.dataset.page));
-});
-
-function showApp(user) {
-  currentUser = user;
-  $("authCard").classList.add("hidden");
-  $("app").classList.remove("hidden");
-  $("userEmail").textContent = user.email || "";
-  loadProfile();
-  loadDashboard();
+  if (page==="home") loadDashboard();
+  if (page==="profile") loadProfile();
+  if (page==="releases") loadReleases();
+  if (page==="authorization") loadAuthorizationStatus();
 }
 
 function showAuth() {
-  currentUser = null;
-  $("app").classList.add("hidden");
   $("authCard").classList.remove("hidden");
+  $("app").classList.add("hidden");
+}
+
+function showApp() {
+  $("authCard").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("userEmail").textContent=currentUser?.email || "";
+}
+
+async function ensureArtistProfile(name="") {
+  const {data,error}=await client
+    .from("dist_artistas")
+    .select("*")
+    .eq("id",currentUser.id)
+    .maybeSingle();
+
+  if (error) throw error;
+
+  if (!data) {
+    const {data:created,error:createError}=await client
+      .from("dist_artistas")
+      .insert({
+        id:currentUser.id,
+        nome_artistico:name || currentUser.email.split("@")[0],
+        pais:"Angola"
+      })
+      .select()
+      .single();
+
+    if (createError) throw createError;
+    artistProfile=created;
+  } else {
+    artistProfile=data;
+  }
 }
 
 async function loadProfile() {
-  if (!currentUser) return;
-
-  const { data, error } = await client
-    .from("dist_artistas")
-    .select("*")
-    .eq("id", currentUser.id)
-    .maybeSingle();
-
-  if (error) {
-    showMessage("profileMessage", error.message, "error");
-    return;
-  }
-
-  artistProfile = data;
-
-  $("profileName").value = data?.nome_artistico || currentUser.user_metadata?.nome_artistico || "";
-  $("profileCountry").value = data?.pais || "Angola";
-  $("profileBio").value = data?.biografia || "";
-  $("profilePhoto").value = data?.foto_url || "";
-
-  $("greeting").textContent = "Olá, " + ($("profileName").value || "artista") + "!";
-}
-
-$("profileForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  const button = $("profileButton");
-  button.disabled = true;
-  button.textContent = "A guardar...";
-
   try {
-    const profile = {
-      id: currentUser.id,
-      nome_artistico: $("profileName").value.trim(),
-      pais: $("profileCountry").value.trim(),
-      biografia: $("profileBio").value.trim(),
-      foto_url: $("profilePhoto").value.trim() || null
-    };
-
-    const { error } = await client
+    const {data,error}=await client
       .from("dist_artistas")
-      .upsert(profile);
+      .select("*")
+      .eq("id",currentUser.id)
+      .maybeSingle();
 
     if (error) throw error;
 
-    artistProfile = profile;
-    $("greeting").textContent = "Olá, " + profile.nome_artistico + "!";
-    showMessage("profileMessage", "Perfil atualizado com sucesso!", "success");
+    artistProfile=data;
+    if (data) {
+      $("profileName").value=data.nome_artistico || "";
+      $("profileCountry").value=data.pais || "Angola";
+      $("profileBio").value=data.biografia || "";
+      $("profilePhoto").value=data.foto_url || "";
+    }
+  } catch(error) {
+    showMessage("profileMessage",error.message,"error");
+  }
+}
 
-  } catch (error) {
-    showMessage("profileMessage", error.message, "error");
+$("profileForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=$("profileButton");
+  button.disabled=true;
+  button.textContent="A guardar...";
+
+  try {
+    const profile={
+      id:currentUser.id,
+      nome_artistico:$("profileName").value.trim(),
+      pais:$("profileCountry").value.trim() || "Angola",
+      biografia:$("profileBio").value.trim(),
+      foto_url:$("profilePhoto").value.trim() || null
+    };
+
+    const {data,error}=await client
+      .from("dist_artistas")
+      .upsert(profile,{onConflict:"id"})
+      .select()
+      .single();
+
+    if (error) throw error;
+
+    artistProfile=data;
+    $("greeting").textContent="Olá, "+data.nome_artistico+"!";
+    showMessage("profileMessage","Perfil guardado com sucesso!","success");
+  } catch(error) {
+    showMessage("profileMessage",error.message,"error");
   } finally {
-    button.disabled = false;
-    button.textContent = "Guardar perfil";
+    button.disabled=false;
+    button.textContent="Guardar perfil";
   }
 });
 
 async function loadDashboard() {
-  if (!currentUser) return;
+  try {
+    const {data,error}=await client
+      .from("dist_lancamentos")
+      .select("*")
+      .eq("artista_id",currentUser.id)
+      .order("created_at",{ascending:false});
 
-  const { data, error } = await client
-    .from("dist_lancamentos")
-    .select("*")
-    .eq("artista_id", currentUser.id)
-    .order("created_at", { ascending: false });
+    if (error) throw error;
 
-  if (error) {
-    $("recentReleases").textContent = error.message;
+    releasesCache=data || [];
+    $("totalReleases").textContent=releasesCache.length;
+    $("reviewReleases").textContent=releasesCache.filter(r=>r.status==="em_revisao").length;
+    $("approvedReleases").textContent=releasesCache.filter(r=>r.status==="aprovado").length;
+
+    const recent=releasesCache.slice(0,4);
+    $("recentReleases").innerHTML=recent.length
+      ? recent.map(r=>`
+        <div class="release">
+          <div class="release-title">${escapeHtml(r.titulo)}</div>
+          <span class="badge ${statusClass(r.status)}">${escapeHtml(statusLabel(r.status))}</span>
+          <small> · ${escapeHtml(formatDate(r.data_lancamento))}</small>
+        </div>
+      `).join("")
+      : "Ainda não tens lançamentos. Cria o teu primeiro lançamento.";
+  } catch(error) {
+    $("recentReleases").textContent=error.message;
+  }
+}
+
+async function loadReleases() {
+  $("releaseList").textContent="A carregar lançamentos...";
+
+  try {
+    const {data,error}=await client
+      .from("dist_lancamentos")
+      .select("*")
+      .eq("artista_id",currentUser.id)
+      .order("created_at",{ascending:false});
+
+    if (error) throw error;
+    releasesCache=data || [];
+
+    if (!releasesCache.length) {
+      $("releaseList").textContent="Ainda não tens lançamentos.";
+      return;
+    }
+
+    const html=await Promise.all(releasesCache.map(async release=>{
+      let coverUrl=null;
+
+      if (release.capa_url) {
+        const {data:coverData}=await client.storage
+          .from(BUCKET)
+          .createSignedUrl(release.capa_url,3600);
+        coverUrl=coverData?.signedUrl || null;
+      }
+
+      return `
+        <div class="release">
+          <div class="release-title">${escapeHtml(release.titulo)}</div>
+          ${coverUrl ? `<img class="preview" src="${coverUrl}" alt="Capa do lançamento">` : ""}
+          <p class="muted">${escapeHtml(release.tipo)} · ${escapeHtml(release.genero)}</p>
+          <p class="muted">Data pretendida: ${escapeHtml(formatDate(release.data_lancamento))}</p>
+          <p style="margin:10px 0"><span class="badge ${statusClass(release.status)}">${escapeHtml(statusLabel(release.status))}</span></p>
+          ${release.status==="rascunho" ? `<button class="primary" onclick="submitReleaseForReview('${release.id}')">Enviar para revisão</button>` : ""}
+        </div>
+      `;
+    }));
+
+    $("releaseList").innerHTML=html.join("");
+  } catch(error) {
+    $("releaseList").textContent=error.message;
+  }
+}
+
+async function loadAuthorizationStatus() {
+  try {
+    const {data,error}=await client
+      .from("dist_autorizacoes")
+      .select("*")
+      .eq("artista_id",currentUser.id)
+      .eq("versao_termos",TERMS_VERSION)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    currentAuthorization=data || null;
+
+    if (currentAuthorization) {
+      $("authorizationStatus").className="message success";
+      $("authorizationStatus").textContent="Termos aceites e registados em "+new Date(currentAuthorization.aceite_em).toLocaleString("pt-PT")+".";
+      $("acceptanceArea").classList.add("hidden");
+    } else {
+      $("authorizationStatus").className="message";
+      $("authorizationStatus").textContent="Ainda não aceitaste a versão atual dos termos.";
+      $("acceptanceArea").classList.remove("hidden");
+    }
+  } catch(error) {
+    $("authorizationStatus").className="message error";
+    $("authorizationStatus").textContent="Não foi possível verificar a autorização: "+error.message;
+  }
+}
+
+$("acceptButton").addEventListener("click",async()=>{
+  const button=$("acceptButton");
+
+  if (!$("acceptTerms").checked) {
+    showMessage("authorizationMessage","Marca a caixa para confirmar que leste e aceitas os termos.","error");
     return;
   }
 
-  releasesCache = data || [];
+  button.disabled=true;
+  button.textContent="A registar...";
 
-  $("totalReleases").textContent = releasesCache.length;
-  $("reviewReleases").textContent =
-    releasesCache.filter(item => item.status === "em_revisao").length;
-  $("approvedReleases").textContent =
-    releasesCache.filter(item => item.status === "aprovado").length;
-
-  const recent = releasesCache.slice(0, 3);
-
-  if (!recent.length) {
-    $("recentReleases").textContent = "Ainda não tens lançamentos. Cria o teu primeiro!";
-    return;
-  }
-
-  $("recentReleases").innerHTML = recent.map(item => `
-    <div class="release">
-      <div class="release-title">${escapeHTML(item.titulo)}</div>
-      <small>${escapeHTML(item.tipo)} · ${escapeHTML(item.genero || "Sem género")}</small>
-      <p style="margin-top:9px"><span class="badge">${escapeHTML(item.status)}</span></p>
-    </div>
-  `).join("");
-}
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
-}
-
-function safeExtension(file, fallback) {
-  const name = file.name || "";
-  const ext = name.includes(".") ? name.split(".").pop().toLowerCase() : fallback;
-  return /^[a-z0-9]{1,8}$/.test(ext) ? ext : fallback;
-}
-
-async function uploadPrivateFile(file, userId, releaseId, kind) {
-  const fallback = kind === "capa" ? "jpg" : "mp3";
-  const extension = safeExtension(file, fallback);
-  const path = `${userId}/lancamentos/${releaseId}/${kind}.${extension}`;
-
-  const { error } = await client.storage
-    .from(BUCKET)
-    .upload(path, file, {
-      cacheControl: "3600",
-      upsert: false,
-      contentType: file.type || undefined
+  try {
+    const {error}=await client.from("dist_autorizacoes").insert({
+      artista_id:currentUser.id,
+      versao_termos:TERMS_VERSION,
+      texto_termos:TERMS_TEXT
     });
 
-  if (error) throw error;
+    if (error && error.code!=="23505") throw error;
+    await loadAuthorizationStatus();
 
-  return path;
-}
-
-function formatDate(value) {
-  if (!value) return "Data não definida";
-  return new Date(value + "T00:00:00").toLocaleDateString("pt-PT");
-}
-</script>
-
-<script>
-$("releaseForm").addEventListener("submit", async event => {
+    if (currentAuthorization) {
+      $("acceptTerms").checked=false;
+      showMessage("authorizationMessage","Aceitação registada com sucesso!","success");
+    } else if (error) {
+      throw error;
+    }
+  } catch(error) {
+    showMessage("authorizationMessage",error.message,"error");
+  } finally {
+    button.disabled=false;
+    button.textContent="Aceitar termos e registar";
+  }
+});
+  /* GUARDAR RASCUNHO */
+$("releaseForm").addEventListener("submit",async event=>{
   event.preventDefault();
-
-  const button = $("releaseButton");
-  const audio = $("audioFile").files[0];
-  const cover = $("coverFile").files[0];
+  const button=$("releaseButton");
+  const audio=$("audioFile").files[0];
+  const cover=$("coverFile").files[0];
 
   if (!audio) {
-    showMessage("releaseMessage", "Seleciona um ficheiro de áudio.", "error");
+    showMessage("releaseMessage","Seleciona um ficheiro de áudio.","error");
     return;
   }
 
   if (cover && !cover.type.startsWith("image/")) {
-    showMessage("releaseMessage", "A capa precisa de ser uma imagem.", "error");
+    showMessage("releaseMessage","A capa precisa de ser uma imagem.","error");
     return;
   }
 
   if (!audio.type.startsWith("audio/")) {
-    showMessage("releaseMessage", "Seleciona um ficheiro de áudio válido.", "error");
+    showMessage("releaseMessage","Seleciona um ficheiro de áudio válido.","error");
     return;
   }
 
-  button.disabled = true;
-  button.textContent = "A enviar ficheiros...";
-
-  let releaseId = null;
+  button.disabled=true;
+  button.textContent="A enviar ficheiros...";
+  let releaseId=null;
 
   try {
-    const release = {
-      artista_id: currentUser.id,
-      titulo: $("releaseTitle").value.trim(),
-      tipo: $("releaseType").value,
-      genero: $("releaseGenre").value.trim(),
-      idioma: $("releaseLanguage").value.trim() || null,
-      data_lancamento: $("releaseDate").value || null
+    const release={
+      artista_id:currentUser.id,
+      titulo:$("releaseTitle").value.trim(),
+      tipo:$("releaseType").value,
+      genero:$("releaseGenre").value.trim(),
+      idioma:$("releaseLanguage").value.trim() || null,
+      data_lancamento:$("releaseDate").value || null
     };
 
-    const { data, error } = await client
+    const {data,error}=await client
       .from("dist_lancamentos")
       .insert(release)
       .select()
       .single();
 
     if (error) throw error;
+    releaseId=data.id;
 
-    releaseId = data.id;
-
-    const audioPath = await uploadPrivateFile(
-      audio, currentUser.id, releaseId, "audio"
+    const audioPath=await uploadPrivateFile(
+      audio,currentUser.id,releaseId,"audio"
     );
 
-    let coverPath = null;
+    let coverPath=null;
 
     if (cover) {
-      coverPath = await uploadPrivateFile(
-        cover, currentUser.id, releaseId, "capa"
+      coverPath=await uploadPrivateFile(
+        cover,currentUser.id,releaseId,"capa"
       );
-
-      const { error: coverUpdateError } = await client
-        .from("dist_lancamentos")
-        .update({ capa_url: coverPath })
-        .eq("id", releaseId);
-
-      if (coverUpdateError) throw coverUpdateError;
     }
 
-    const { error: trackError } = await client
+    const {error:trackError}=await client
       .from("dist_faixas")
       .insert({
-        lancamento_id: releaseId,
-        titulo: release.titulo,
-        ficheiro_url: audioPath,
-        numero_faixa: 1
+        lancamento_id:releaseId,
+        titulo:release.titulo,
+        ficheiro_url:audioPath,
+        numero_faixa:1
       });
 
     if (trackError) throw trackError;
 
-    showMessage(
-      "releaseMessage",
-      "Lançamento guardado! Estado atual: rascunho. Ainda não foi enviado às plataformas.",
-      "success"
-    );
+    if (coverPath) {
+      const {error:coverError}=await client
+        .from("dist_lancamentos")
+        .update({capa_url:coverPath})
+        .eq("id",releaseId);
+
+      if (coverError) throw coverError;
+    }
 
     $("releaseForm").reset();
-
+    showMessage("releaseMessage","Lançamento guardado como rascunho com sucesso!","success");
     await loadDashboard();
     await loadReleases();
 
-  } catch (error) {
-    let extra = "";
-
-    if (releaseId) {
-      extra = " O lançamento foi criado, mas pode estar incompleto. Verifica os teus lançamentos antes de tentares novamente.";
-    }
-
-    showMessage("releaseMessage", error.message + extra, "error");
-
+  } catch(error) {
+    showMessage("releaseMessage",error.message,"error");
   } finally {
-    button.disabled = false;
-    button.textContent = "Guardar lançamento";
+    button.disabled=false;
+    button.textContent="Guardar lançamento";
   }
 });
 
-async function loadReleases() {
-  if (!currentUser) return;
+async function uploadPrivateFile(file,userId,releaseId,type) {
+  const extension=(file.name.split(".").pop() || "bin").toLowerCase();
+  const path=`${userId}/lancamentos/${releaseId}/${type}.${extension}`;
 
-  $("releaseList").textContent = "A carregar lançamentos...";
+  const {error}=await client.storage
+    .from(BUCKET)
+    .upload(path,file,{
+      upsert:true,
+      contentType:file.type || "application/octet-stream"
+    });
 
-  const { data, error } = await client
-    .from("dist_lancamentos")
-    .select("*")
-    .eq("artista_id", currentUser.id)
-    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return path;
+}
 
-  if (error) {
-    $("releaseList").textContent = error.message;
-    return;
-  }
+async function submitReleaseForReview(releaseId) {
+  try {
+    await loadAuthorizationStatus();
 
-  releasesCache = data || [];
-
-  if (!releasesCache.length) {
-    $("releaseList").textContent = "Ainda não tens lançamentos.";
-    return;
-  }
-
-  const cards = await Promise.all(releasesCache.map(async item => {
-    let coverUrl = "";
-
-    if (item.capa_url) {
-      const { data: signed } = await client.storage
-        .from(BUCKET)
-        .createSignedUrl(item.capa_url, 3600);
-
-      coverUrl = signed?.signedUrl || "";
+    if (!currentAuthorization) {
+      openPage("authorization");
+      showMessage("authorizationMessage","Aceita os termos antes de enviar o lançamento para revisão.","error");
+      return;
     }
 
-    const statusClass =
-      item.status === "aprovado" ? "approved" :
-      item.status === "rejeitado" ? "rejected" :
-      item.status === "em_revisao" ? "review" : "";
+    const confirmed=confirm("Queres enviar este lançamento para revisão?");
+    if (!confirmed) return;
 
-    return `
-      <div class="release">
-        <div class="topline">
-          <div class="release-title">${escapeHTML(item.titulo)}</div>
-          <span class="badge ${statusClass}">${escapeHTML(item.status)}</span>
-        </div>
-        ${coverUrl ? `<img class="preview" src="${escapeHTML(coverUrl)}" alt="Capa do lançamento">` : ""}
-        <p class="muted" style="margin-top:10px">
-          Tipo: ${escapeHTML(item.tipo)}<br>
-          Género: ${escapeHTML(item.genero || "Não indicado")}<br>
-          Data: ${formatDate(item.data_lancamento)}
-        </p>
-      </div>
-    `;
-  }));
+    const {error}=await client
+      .from("dist_lancamentos")
+      .update({status:"em_revisao"})
+      .eq("id",releaseId)
+      .eq("artista_id",currentUser.id)
+      .eq("status","rascunho");
 
-  $("releaseList").innerHTML = cards.join("");
-}
+    if (error) throw error;
 
-$("logoutButton").addEventListener("click", async () => {
-  const { error } = await client.auth.signOut();
+    alert("Lançamento enviado para revisão com sucesso!");
+    await loadReleases();
+    await loadDashboard();
 
-  if (error) {
-    alert(error.message);
-    return;
+  } catch(error) {
+    alert("Erro: "+error.message);
   }
-
-  showAuth();
-  changeAuthMode("login");
-});
-
-let authMode = "login";
-
-function changeAuthMode(mode) {
-  authMode = mode;
-  $("authHeading").textContent =
-    mode === "login" ? "Bem-vindo artista!" : "Criar conta de artista";
-
-  $("artistField").classList.toggle("hidden", mode !== "register");
-
-  $("loginTab").classList.toggle("active", mode === "login");
-  $("registerTab").classList.toggle("active", mode === "register");
-
-  $("authButton").textContent =
-    mode === "login" ? "Entrar" : "Criar conta";
-
-  clearMessage("authMessage");
 }
 
-$("loginTab").onclick = () => changeAuthMode("login");
-$("registerTab").onclick = () => changeAuthMode("register");
+/* AUTENTICAÇÃO */
+function setAuthMode(mode) {
+  authMode=mode;
+  const registering=mode==="register";
 
-$("authForm").addEventListener("submit", async event => {
+  $("loginTab").classList.toggle("active",!registering);
+  $("registerTab").classList.toggle("active",registering);
+  $("artistField").classList.toggle("hidden",!registering);
+  $("authHeading").textContent=registering?"Criar conta de artista":"Bem-vindo artista!";
+  $("authButton").textContent=registering?"Criar conta":"Entrar";
+  $("forgotButton").classList.toggle("hidden",registering);
+  $("authMessage").innerHTML="";
+}
+
+$("loginTab").addEventListener("click",()=>setAuthMode("login"));
+$("registerTab").addEventListener("click",()=>setAuthMode("register"));
+
+$("authForm").addEventListener("submit",async event=>{
   event.preventDefault();
 
-  const email = $("email").value.trim();
-  const password = $("password").value;
-  const name = $("artistName").value.trim();
+  const button=$("authButton");
+  const email=$("email").value.trim();
+  const password=$("password").value;
 
-  $("authButton").disabled = true;
-  $("authButton").textContent = "Aguarda...";
+  button.disabled=true;
+  button.textContent="A processar...";
 
   try {
-    if (authMode === "register") {
-      if (!name) throw new Error("Introduz o teu nome artístico.");
+    if (authMode==="register") {
+      const artistName=$("artistName").value.trim();
 
-      const { data, error } = await client.auth.signUp({
+      if (!artistName) {
+        throw new Error("Introduz o teu nome artístico.");
+      }
+
+      const {data,error}=await client.auth.signUp({
         email,
         password,
-        options: { data: { nome_artistico: name } }
+        options:{
+          data:{nome_artistico:artistName},
+          emailRedirectTo:"https://ef671980-max.github.io/tuby-music-distribution/"
+        }
       });
 
       if (error) throw error;
 
-      if (data.session && data.user) {
-        await ensureArtistProfile(data.user, name);
-        showApp(data.user);
+      if (data.session) {
+        currentUser=data.user;
+        await ensureArtistProfile(artistName);
+        showApp();
+        openPage("home");
       } else {
-        showMessage(
-          "authMessage",
-          "Conta criada! Confirma o teu email e depois inicia sessão.",
-          "success"
-        );
+        showMessage("authMessage","Conta criada! Verifica o teu email e confirma o registo antes de entrares.","success");
       }
 
     } else {
-      const { data, error } = await client.auth.signInWithPassword({
+      const {data,error}=await client.auth.signInWithPassword({
         email,
         password
       });
 
       if (error) throw error;
 
-      await ensureArtistProfile(data.user);
-      showApp(data.user);
+      currentUser=data.user;
+      await ensureArtistProfile();
+      showApp();
+
+      $("greeting").textContent="Olá, "+(artistProfile?.nome_artistico || "artista")+"!";
+      openPage("home");
     }
 
-  } catch (error) {
-    showMessage("authMessage", error.message, "error");
+  } catch(error) {
+    showMessage("authMessage",error.message,"error");
   } finally {
-    $("authButton").disabled = false;
-    $("authButton").textContent =
-      authMode === "login" ? "Entrar" : "Criar conta";
+    button.disabled=false;
+    button.textContent=authMode==="register"?"Criar conta":"Entrar";
   }
 });
 
-async function ensureArtistProfile(user, chosenName) {
-  const name = chosenName ||
-    user.user_metadata?.nome_artistico ||
-    user.email?.split("@")[0] ||
-    "Artista";
-
-  const { error } = await client
-    .from("dist_artistas")
-    .upsert({
-      id: user.id,
-      nome_artistico: name,
-      pais: "Angola"
-    });
-
-  if (error) throw error;
-}
-
-$("forgotButton").onclick = async () => {
-  const email = $("email").value.trim();
+$("forgotButton").addEventListener("click",async()=>{
+  const email=$("email").value.trim();
 
   if (!email) {
-    showMessage("authMessage", "Introduz primeiro o teu email.", "error");
+    showMessage("authMessage","Introduz o teu email primeiro.","error");
     return;
   }
 
-  const { error } = await client.auth.resetPasswordForEmail(email, {
-    redirectTo: window.location.origin
-  });
+  try {
+    const {error}=await client.auth.resetPasswordForEmail(email,{
+      redirectTo:"https://ef671980-max.github.io/tuby-music-distribution/"
+    });
 
-  if (error) {
-    showMessage("authMessage", error.message, "error");
-  } else {
-    showMessage(
-      "authMessage",
-      "Se a conta existir, receberás um email de recuperação.",
-      "success"
-    );
+    if (error) throw error;
+
+    showMessage("authMessage","Enviámos um link de recuperação para o teu email.","success");
+
+  } catch(error) {
+    showMessage("authMessage",error.message,"error");
   }
-};
+});
+
+$("logoutButton").addEventListener("click",async()=>{
+  await client.auth.signOut();
+  currentUser=null;
+  artistProfile=null;
+  currentAuthorization=null;
+  showAuth();
+});
+
+document.querySelectorAll("nav button").forEach(button=>{
+  button.addEventListener("click",()=>{
+    openPage(button.dataset.page);
+  });
+});
 
 async function initializeApp() {
-  const { data, error } = await client.auth.getSession();
+  try {
+    const {data,error}=await client.auth.getSession();
+    if (error) throw error;
 
-  if (error) {
-    showMessage("authMessage", error.message, "error");
-    return;
-  }
+    if (data.session) {
+      currentUser=data.session.user;
+      await ensureArtistProfile();
+      showApp();
 
-  if (data.session?.user) {
-    try {
-      await ensureArtistProfile(data.session.user);
-      showApp(data.session.user);
-    } catch (err) {
+      $("greeting").textContent="Olá, "+(artistProfile?.nome_artistico || "artista")+"!";
+      openPage("home");
+
+    } else {
       showAuth();
-      showMessage("authMessage", err.message, "error");
     }
-  } else {
+
+  } catch(error) {
     showAuth();
+    showMessage("authMessage",error.message,"error");
   }
 }
 
 initializeApp();
 </script>
+</body>
 </html>
-
